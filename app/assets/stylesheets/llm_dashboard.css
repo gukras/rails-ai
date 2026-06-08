@@ -1,0 +1,47 @@
+/* Minimal styling for the LLM call dashboard. Plain CSS, no build step. */
+:root { --ok: #1a7f37; --err: #cf222e; --line: #e1e4e8; --muted: #57606a; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  margin: 0; color: #1f2328; background: #f6f8fa;
+}
+.dashboard { max-width: 960px; margin: 2rem auto; padding: 0 1.25rem; }
+.dashboard h1 { display: flex; align-items: center; gap: .5rem; }
+
+.stats { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0 1.5rem; }
+.stat {
+  background: #fff; border: 1px solid var(--line); border-radius: 8px;
+  padding: .6rem .9rem; color: var(--muted); font-size: .85rem;
+}
+.stat .num { display: block; font-size: 1.4rem; font-weight: 700; color: #1f2328; }
+.stat.ok .num { color: var(--ok); }
+.stat.err .num { color: var(--err); }
+
+.filters { display: flex; gap: .5rem; align-items: center; margin-bottom: 1rem; }
+.filters select, .filters button {
+  padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 6px; background: #fff;
+}
+.filters button { cursor: pointer; }
+
+table.calls { width: 100%; border-collapse: collapse; background: #fff;
+  border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+table.calls th, table.calls td { text-align: left; padding: .55rem .75rem; border-bottom: 1px solid var(--line); font-size: .9rem; }
+table.calls th { background: #f6f8fa; color: var(--muted); font-weight: 600; }
+table.calls tbody tr { cursor: pointer; }
+table.calls tbody tr:hover { background: #f6f8fa; }
+table.calls .empty { text-align: center; color: var(--muted); padding: 2rem; }
+
+.badge { display: inline-block; padding: .1rem .5rem; border-radius: 999px; font-size: .75rem; font-weight: 600; text-transform: uppercase; }
+.badge.success { background: #dafbe1; color: var(--ok); }
+.badge.error { background: #ffebe9; color: var(--err); }
+.badge.pending { background: #fff8c5; color: #7d4e00; }
+
+dl.meta { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; margin: 1rem 0; }
+dl.meta dt { color: var(--muted); }
+pre.payload {
+  background: #fff; border: 1px solid var(--line); border-radius: 8px;
+  padding: .9rem; white-space: pre-wrap; word-break: break-word; font-size: .85rem;
+}
+pre.payload.error { background: #ffebe9; border-color: #ffcecb; }
+.hint { color: var(--muted); font-size: .85rem; }
+.hint code, p code, td code { background: #eff1f3; padding: .1rem .3rem; border-radius: 4px; }

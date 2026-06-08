@@ -1,0 +1,55 @@
+<% content_for :title, "LLM calls" %>
+
+<section class="dashboard">
+  <h1>LLM call log</h1>
+
+  <div class="stats">
+    <div class="stat"><span class="num"><%= @stats[:total] %></span> total</div>
+    <div class="stat ok"><span class="num"><%= @stats[:success] %></span> success</div>
+    <div class="stat err"><span class="num"><%= @stats[:failed] %></span> error</div>
+    <div class="stat"><span class="num"><%= @stats[:avg_ms] || "–" %></span> avg ms</div>
+    <div class="stat"><span class="num"><%= number_with_delimiter(@stats[:tokens] || 0) %></span> tokens</div>
+  </div>
+
+  <%= form_with url: llm_calls_path, method: :get, class: "filters" do %>
+    <select name="provider">
+      <option value="">All providers</option>
+      <% @providers.each do |p| %>
+        <option value="<%= p %>" <%= "selected" if params[:provider] == p %>><%= p %></option>
+      <% end %>
+    </select>
+    <select name="status">
+      <option value="">Any status</option>
+      <% LlmCall::STATUSES.each do |s| %>
+        <option value="<%= s %>" <%= "selected" if params[:status] == s %>><%= s %></option>
+      <% end %>
+    </select>
+    <button type="submit">Filter</button>
+    <%= link_to "Reset", llm_calls_path %>
+  <% end %>
+
+  <table class="calls">
+    <thead>
+      <tr>
+        <th>When</th><th>Provider</th><th>Model</th><th>Op</th>
+        <th>Status</th><th>Latency</th><th>Tokens</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @calls.each do |call| %>
+        <tr class="<%= call.status %>" onclick="location='<%= llm_call_path(call) %>'">
+          <td><%= call.created_at.strftime("%b %d %H:%M:%S") %></td>
+          <td><%= call.provider %></td>
+          <td><%= call.model %></td>
+          <td><%= call.operation %></td>
+          <td><span class="badge <%= call.status %>"><%= call.status %></span></td>
+          <td><%= call.duration_ms ? "#{call.duration_ms} ms" : "–" %></td>
+          <td><%= call.total_tokens || "–" %></td>
+        </tr>
+      <% end %>
+      <% if @calls.empty? %>
+        <tr><td colspan="7" class="empty">No calls logged yet. Wrap a call with <code>LlmLogger.call</code>.</td></tr>
+      <% end %>
+    </tbody>
+  </table>
+</section>
