@@ -10,6 +10,29 @@ own app.
 
 ---
 
+## Roadmap
+
+Each tool is meant to be small, security-conscious, and copy-pasteable on its
+own. Built / planned:
+
+- [x] **`LlmLogger`** — provider-agnostic logging of LLM calls (model, latency,
+      tokens, prompt/response, errors, metadata) with secret/PII redaction and a
+      read-only dashboard.
+- [ ] **Rate limiter / circuit breaker** — protect against a misbehaving or
+      rate-limited LLM provider (back off, open the circuit, fail fast).
+- [ ] **Token & cost estimator** — count tokens and estimate $ cost per model
+      before/after a call.
+- [ ] **Prompt template registry** — versioned, named prompt templates with
+      variable interpolation.
+- [ ] **Response cache** — cache identical prompts to cut latency and spend.
+- [ ] **Streaming response helper** — stream LLM tokens to the browser over
+      Turbo Streams / SSE.
+- [ ] **PII scrubber** — standalone, reusable version of the logger's redactor.
+
+Suggestions and PRs welcome — open an issue with the tool you'd like to see.
+
+---
+
 ## Tools
 
 ### 1. `LlmLogger` — provider-agnostic LLM call logging
